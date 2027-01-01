@@ -100,6 +100,7 @@
     <nav aria-label="القائمة">
       <a href="services.html" data-en="Services">خدماتنا</a>
       <a href="join.html" aria-current="page" data-en="Join us">انضم لنا</a>
+      <a href="suggestions.html" data-en="Suggestions">اقتراحات</a>
       <button class="lang" type="button" lang="en">English</button>
     </nav>
   </div>
@@ -145,13 +146,32 @@
           </div>
           <span class="err" id="employedErr" role="alert"></span>
         </fieldset>
-        <div><label class="f" for="salary" data-en="Expected salary in SAR">الراتب المتوقع بالريال</label><input id="salary" name="salary" required aria-describedby="salaryErr" type="text" autocomplete="off" maxlength="60" placeholder="مثل 5000" data-en-placeholder="Such as 5000"><span class="err" id="salaryErr" role="alert"></span></div>
+        <fieldset aria-describedby="dailyErr">
+          <legend data-en="Would you accept work paid by the day?">هل تقبل بالعمل باليومية؟</legend>
+          <div class="roles">
+            <label><input type="radio" name="daily" value="نعم" required><span data-en="Yes">نعم</span></label>
+            <label><input type="radio" name="daily" value="لا" required><span data-en="No">لا</span></label>
+          </div>
+          <span class="err" id="dailyErr" role="alert"></span>
+        </fieldset>
+      </div>
+      <div class="two">
+        <div><label class="f" for="specialty" data-en="What is your specialty?">ايش هو تخصصك؟</label><input id="specialty" name="specialty" required aria-describedby="specialtyErr" type="text" autocomplete="off" maxlength="100"><span class="err" id="specialtyErr" role="alert"></span></div>
+        <div><label class="f" for="salary" data-en="Expected salary in SAR">الراتب المتوقع بالريال</label><input id="salary" name="salary" required aria-describedby="salaryErr" type="text" autocomplete="off" maxlength="60"><span class="err" id="salaryErr" role="alert"></span></div>
       </div>
       <div><label class="f" for="experience" data-en="Your experience">خبرتك</label><textarea id="experience" name="experience" rows="4" maxlength="3000" required aria-describedby="experienceErr" placeholder="وين اشتغلت وكم سنة؟" data-en-placeholder="Where have you worked, and for how long?"></textarea><span class="err" id="experienceErr" role="alert"></span></div>
       <div><label class="f" for="message" data-en="Your message to us">رسالتك لنا</label><textarea id="message" name="message" rows="6" maxlength="3000" required aria-describedby="messageErr" placeholder="ليش تبي تنضم لفتبلة؟" data-en-placeholder="Why do you want to join Fatbalah?"></textarea><span class="err" id="messageErr" role="alert"></span></div>
+      <div>
+        <label class="f" for="cv"><span data-en="Your CV">السيرة الذاتية (CV)</span> <small data-en="(optional)">(اختياري)</small></label>
+        <div class="file">
+          <label><input type="file" id="cv" name="cv" accept=".pdf,.docx,.jpg,.jpeg,.png" aria-describedby="cvHint cvErr"><span id="cvName" data-en="Choose a file">اختر ملف</span></label>
+          <button type="button" id="cvClear" hidden data-en="Remove">إزالة</button>
+        </div>
+        <p class="note" id="cvHint" data-en="PDF, Word (docx) or an image, up to 5 MB.">PDF أو Word (docx) أو صورة، بحد أقصى 5 ميجا.</p>
+        <span class="err" id="cvErr" role="alert"></span>
+      </div>
       <div class="trap" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
       <button class="btn dark" type="submit"><span data-en="Send application">أرسل الطلب</span></button>
-      <p class="note" data-en="Your application is sent to the Fatbalah team and stored with them using Google services.">يوصل طلبك إلى فريق فتبلة وينحفظ عندهم عن طريق خدمات Google.</p>
     </form>
   </div>
 </section>
@@ -163,12 +183,13 @@
       <a href="https://fatbalah.com/" data-en="Home">الرئيسية</a>
       <a href="services.html" data-en="Services">خدماتنا</a>
       <a href="join.html" data-en="Join us">انضم لنا</a>
+      <a href="suggestions.html" data-en="Suggestions">اقتراحات</a>
       <a href="https://www.tiktok.com/@fatbalahsa" data-en="TikTok">تيك توك</a>
       <a href="https://api.whatsapp.com/send?phone=966570311738&amp;text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A7%D8%A8%D8%BA%D8%A7%20%D8%A7%D8%B9%D8%B1%D9%81%20%D8%A7%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%AA%D8%A8%D9%84%D8%A9" data-en="WhatsApp">واتساب</a>
     </nav>
   </div>
 </footer>
 <script src="assets/site.js"></script>
-<script src="assets/join.js"></script>
+<script src="assets/form.js"></script>
 </body>
 </html>
